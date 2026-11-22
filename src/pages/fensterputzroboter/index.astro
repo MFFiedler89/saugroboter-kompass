@@ -30,9 +30,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <nav aria-label="Direkt zum Bereich"><a class="btn btn-ghost" href="#erste-modelle">Modelle ansehen ↓</a> <a href="#fuer-wen">Kaufhilfe lesen ↓</a></nav>
     <section id="erste-modelle"><WindowPicks /></section>
     <div class="prose">
-      <AuthorBox publishDate={d.publishDate} compact /><Disclosure />
+      <AuthorBox publishDate={d.publishDate} updatedDate={d.updatedDate} compact /><Disclosure />
       <ReaderGuide guideKey="fensterputzroboter-geraete" part="intro" /><TOC headings={headings} /><div data-reader-article><Content components={mdxComponents} /></div><ReaderGuide guideKey="fensterputzroboter-geraete" part="decision" />
-      <AuthorBox publishDate={d.publishDate} />
+      <AuthorBox publishDate={d.publishDate} updatedDate={d.updatedDate} />
     </div>
     <section id="modelle" data-reader-products><h2>Fensterputzroboter: Modelle und Ausstattung vergleichen</h2>
     {products.length ? <ComparisonView sub="fensterputzroboter-geraete" /> : <p class="notice">Aktuell fehlen verfügbare Produktdaten. Die Kaufhilfe oben zeigt dir, welche Eigenschaften du prüfen solltest.</p>}

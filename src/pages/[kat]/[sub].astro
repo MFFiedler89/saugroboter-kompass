@@ -50,7 +50,7 @@ const schema = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} type="article" schema={schema} publishDate={d?.publishDate} updatedDate={d?.updatedDate} noindex={DEMO || (!showProducts && !strictSelection)}>
+<BaseLayout title={title} description={description} type="article" schema={schema} publishDate={d?.publishDate} updatedDate={d?.updatedDate} noindex={DEMO || (!r && !showProducts)}>
   <div class="container">
     <Breadcrumbs items={[{ label: kat.label, href: `/${kat.slug}/` }, { label: sub.label }]} />
     <header class="head">

@@ -11,7 +11,7 @@
     "demo": "node scripts/make-demo.mjs && DEMO=1 astro dev",
     "live": "node scripts/fetch-live.mjs",
     "discover": "node scripts/discover.mjs",
-    "build": "astro build && node scripts/og.mjs && node scripts/indexnow.mjs && node scripts/measure.mjs",
+    "build": "astro build && node scripts/check-editorial-indexability.mjs && node scripts/og.mjs && node scripts/indexnow.mjs && node scripts/measure.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "measure": "node scripts/measure.mjs"

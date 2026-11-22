@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readFileSync } from 'node:fs';
+const contentUpdates = JSON.parse(readFileSync(new URL('./src/data/content-updates.json', import.meta.url), 'utf8'));
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
@@ -19,6 +21,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => !/\/(impressum|datenschutz|marktdaten)\/$/.test(page),
+      serialize: (entry) => ({ ...entry, ...(contentUpdates[new URL(entry.url).pathname] ? { lastmod: contentUpdates[new URL(entry.url).pathname] } : {}) }),
       i18n: { defaultLocale: 'de', locales: { de: 'de-DE' } },
     }),
   ],
