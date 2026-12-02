@@ -222,12 +222,12 @@ export const subs = [
     specs: SPECS,
     card: ['saugkraft', 'station', 'wischsystem'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell mit Absaugstation und Anti-Tangle-Bürste', filter: and(has('anti_tangle'), not('station', null)) },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell mit Absaugstation', filter: not('station', null), sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell mit Absaugstation und Anti-Tangle-Bürste; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: and(has('anti_tangle'), not('station', null)) },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell mit Absaugstation', filter: not('station', null), sort: 'price' },
       // Label bewusst nicht „Stärkste Saugkraft“: Die Regel wählt das
       // beliebteste Modell oberhalb der Schwelle, nicht das mit dem
       // höchsten Wert. Das Label darf nicht mehr versprechen als die Regel.
-      { label: 'Für Hochflorteppich', why: 'beliebtestes Modell ab 20.000 Pa, dort zählt Reserve', filter: min('saugkraft', 20000) },
+      { label: 'Ab 20.000 Pa laut Produktangabe', why: 'Auswahl ab 20.000 Pa; der Pascal-Wert belegt keine Eignung für Hochflorteppiche', filter: min('saugkraft', 20000) },
     ],
   },
   {
@@ -239,8 +239,8 @@ export const subs = [
     specs: SPECS,
     card: ['saugkraft', 'anti_tangle', 'laufzeit'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtester reiner Sauger mit Anti-Tangle-Bürste', filter: has('anti_tangle') },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell ohne Wischfunktion', filter: () => true, sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: reiner Sauger mit Anti-Tangle-Bürste; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: has('anti_tangle') },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell ohne Wischfunktion', filter: () => true, sort: 'price' },
     ],
   },
   {
@@ -252,8 +252,8 @@ export const subs = [
     specs: SPECS,
     card: ['saugkraft', 'laufzeit', 'bauhoehe'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell der belegten Auswahl ohne App und WLAN', filter: () => true },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell der belegten Auswahl ohne App und WLAN', filter: () => true, sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell der belegten Auswahl ohne App und WLAN; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: () => true },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell der belegten Auswahl ohne App und WLAN', filter: () => true, sort: 'price' },
     ],
   },
   {
@@ -265,8 +265,8 @@ export const subs = [
     specs: SPECS,
     card: ['navigation', 'saugkraft', 'station'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell mit ausdrücklich belegtem Verzicht auf Kameras', filter: () => true },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell mit ausdrücklich belegtem Verzicht auf Kameras', filter: () => true, sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell mit ausdrücklich belegtem Verzicht auf Kameras; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: () => true },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell mit ausdrücklich belegtem Verzicht auf Kameras', filter: () => true, sort: 'price' },
     ],
   },
 
@@ -280,9 +280,9 @@ export const subs = [
     specs: SPECS,
     card: ['saugkraft', 'wischsystem', 'station'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell mit rotierenden Mopps und Teppicherkennung', filter: and(is('wischsystem', 'Rotierende Mopps'), has('teppich')) },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell mit Wischfunktion', filter: not('wischsystem', 'Ohne Wischfunktion'), sort: 'price' },
-      { label: 'Für Hartböden', why: 'beliebtestes Modell mit Mopprolle', filter: is('wischsystem', 'Mopprolle') },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell mit rotierenden Mopps und Teppicherkennung; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: and(is('wischsystem', 'Rotierende Mopps'), has('teppich')) },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell mit Wischfunktion', filter: not('wischsystem', 'Ohne Wischfunktion'), sort: 'price' },
+      { label: 'Für Hartböden', why: 'Merkmalsfilter: Modell mit Mopprolle; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: is('wischsystem', 'Mopprolle') },
     ],
   },
   {
@@ -294,8 +294,8 @@ export const subs = [
     specs: SPECS,
     card: ['station', 'saugkraft', 'wischsystem'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell mit Komplettstation inklusive Moppwäsche', filter: is('station', 'Komplettstation') },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell mit Komplettstation', filter: is('station', 'Komplettstation'), sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell mit Komplettstation inklusive Moppwäsche; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: is('station', 'Komplettstation') },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell mit Komplettstation', filter: is('station', 'Komplettstation'), sort: 'price' },
     ],
   },
   {
@@ -307,7 +307,7 @@ export const subs = [
     specs: SPECS,
     card: ['wischsystem', 'saugkraft', 'station'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell mit durchgehend gereinigter Mopprolle', filter: is('wischsystem', 'Mopprolle') },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell mit Mopprolle; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: is('wischsystem', 'Mopprolle') },
     ],
   },
   {
@@ -319,8 +319,8 @@ export const subs = [
     specs: SPECS,
     card: ['saugkraft', 'wischsystem', 'anti_tangle'],
     picks: [
-      { label: 'Für die meisten', why: 'beliebtestes Modell ab 20.000 Pa mit Anti-Tangle-Bürste', filter: and(min('saugkraft', 20000), has('anti_tangle')) },
-      { label: 'Preis-Tipp', why: 'günstigstes Modell ab 20.000 Pa', filter: min('saugkraft', 20000), sort: 'price' },
+      { label: 'Merkmalsauswahl', why: 'Merkmalsfilter: Modell ab 20.000 Pa mit Anti-Tangle-Bürste; Reihenfolge nach verfügbarem Amazon-Verkaufsrang, kein Testurteil', filter: and(min('saugkraft', 20000), has('anti_tangle')) },
+      { label: 'Niedrigster Artikelpreis', why: 'günstigstes Modell ab 20.000 Pa', filter: min('saugkraft', 20000), sort: 'price' },
     ],
   },
 ];

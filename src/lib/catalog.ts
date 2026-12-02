@@ -101,13 +101,13 @@ export function getProducts(subSlug: string): Product[] {
   const used = new Set<string>();
   for (const [asin, label] of Object.entries(list.picks ?? {})) {
     const p = products.find((x) => x.asin === asin);
-    if (p) { p.pick = { label, why: 'Redaktionstipp', manual: true }; used.add(asin); }
+    if (p) { p.pick = { label, why: 'Manuell hinterlegte Auswahl; Ausstattung und Einsatzgrenzen im Vergleich abgleichen', manual: true }; used.add(asin); }
   }
   for (const rule of sub.picks ?? []) {
-    let pool = products.filter((p) => !used.has(p.asin) && rule.filter(p));
+    let pool = products.filter((p) => rule.filter(p));
     if (rule.sort === 'price') pool = pool.filter((p) => p.amount !== null).sort((a, b) => a.amount! - b.amount!);
     const p = pool[0];
-    if (p) { p.pick = { label: rule.label, why: rule.why }; used.add(p.asin); }
+    if (p && !used.has(p.asin)) { p.pick = { label: rule.label, why: rule.why }; used.add(p.asin); }
   }
 
   cache.set(subSlug, products);

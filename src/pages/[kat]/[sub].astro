@@ -40,7 +40,7 @@ const terms = await getCollection('lexikon', ({ data }) => data.subs.includes(su
 const schema = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: h1, description,
-    datePublished: (d?.publishDate ?? new Date()).toISOString(), dateModified: (d?.updatedDate ?? d?.publishDate ?? new Date()).toISOString(),
+    ...(d?.publishDate ? { datePublished: d.publishDate.toISOString(), dateModified: (d.updatedDate ?? d.publishDate).toISOString() } : {}),
     author: { '@id': new URL('/#org', Astro.site).href },
     publisher: { '@id': new URL('/#org', Astro.site).href }, mainEntityOfPage: url, inLanguage: 'de-DE',
   },

@@ -2,9 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ProductTeaser from '../../components/ProductTeaser.astro';
 import { mdxComponents } from '../../lib/mdx-components';
-import { subBySlug, subUrl, getProducts } from '../../lib/catalog';
+import { subBySlug, subUrl } from '../../lib/catalog';
 
 export async function getStaticPaths() {
   const all = await getCollection('lexikon');
@@ -14,7 +13,7 @@ const { entry, all } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const related = d.related.map((id) => all.find((t) => t.id === id)).filter(Boolean);
-const subs = d.subs.filter((s) => subBySlug[s] && getProducts(s).length >= 3);
+const subs = d.subs.filter((s) => subBySlug[s]);
 const schema = [{
   '@context': 'https://schema.org', '@type': 'DefinedTerm', name: d.term, description: d.short,
   inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Saugroboter-Lexikon', url: new URL('/lexikon/', Astro.site).href },
@@ -30,7 +29,6 @@ const schema = [{
       {subs.length > 0 && (
         <>
           <p class="cmp">Vergleiche dazu: {subs.map((s, i) => <>{i > 0 && ' · '}<a href={subUrl(s)}>{subBySlug[s].label}</a></>)}</p>
-          <ProductTeaser sub={subs[0]} />
         </>
       )}
       {related.length > 0 && (

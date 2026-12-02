@@ -6,14 +6,14 @@ import Disclosure from '../../components/Disclosure.astro';
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Flächen- und Akkurechner für Saugroboter', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }];
 ---
 <PageLayout crumbs={[{ label: 'Rechner', href: '/rechner/' }]} title="Reicht eine Akkuladung für deine Wohnung?" description="Rechner: geschätzte Reinigungsdauer für deine Wohnfläche und die Akkulaufzeit, die ein Saugroboter dafür mitbringen sollte." schema={schema}>
-  <p>Hersteller geben die Akkulaufzeit in Minuten an, deine Wohnung aber in Quadratmetern. Dieser Rechner übersetzt das eine ins andere.</p>
+  <p>Hersteller geben die Akkulaufzeit in Minuten an, deine Wohnung aber in Quadratmetern. Der Rechner zeigt ein Szenario mit deinen Annahmen und legt die Rechnung offen.</p>
   <FlaecheCalculator />
 
-  <h2>Warum die Herstellerangabe fast immer zu optimistisch ist</h2>
-  <p>Die genannte Laufzeit gilt für die sparsamste Stufe auf freier Hartbodenfläche. Im Alltag kommen Teppichkanten, Stuhlbeine, Türschwellen und das wiederholte Anfahren derselben Stelle dazu. Außerdem fährt ein Roboter nicht die Fläche ab, sondern Bahnen mit Überlappung. Rechne deshalb mit Reserve, nicht mit der Zahl von der Verpackung.</p>
+  <h2>Gleiche Bedingungen vergleichen</h2>
+  <p>Rechendauer = Fläche ÷ Flächenleistung + Zusatzzeit. Anschließend wird deine gewählte Reserve aufgeschlagen. Beispiel: 72 m² bei 0,9 m² pro Minute plus 10 Minuten ergeben 90 Minuten; mit 20 % Reserve sind es 108 Minuten. Für einen fairen Abgleich muss die Akkulaufzeit zu derselben Saugstufe und Betriebsart gehören. Prüfe die Messbedingungen des konkreten Herstellers.</p>
 
   <h2>Was wichtiger ist als eine lange Laufzeit</h2>
-  <p>Ob ein Gerät nach dem Nachladen an der Stelle weitermacht, an der es aufgehört hat. Ohne diese Funktion beginnt der Roboter nach dem Laden von vorn, und große Wohnungen werden nie fertig. Die Funktion heißt je nach Hersteller Wiederaufnahme, Weiterreinigung oder Resume und steht selten im Produkttitel, sondern erst weiter unten in der Beschreibung. Deshalb taucht sie in unseren Tabellen auch nicht als Filter auf: Wir zeigen nur, was eindeutig in den Produktangaben steht.</p>
+  <p>Prüfe in der Anleitung, ob und wie das Modell nach dem Nachladen einen Auftrag fortsetzt. Wiederaufnahme oder Resume kann fehlende Laufzeit ausgleichen; Ladezeiten und zusätzliche Stationsfahrten verlängern aber die Gesamtdauer. Ohne belegte Angabe unterstellen wir diese Funktion nicht. Für feste Zeitfenster zählt der vollständige Ablauf, nicht nur die reine Saugzeit.</p>
 
   <Disclosure />
   <ProductTeaser sub="saugroboter-mit-absaugstation" title="Beliebte Saugroboter mit Absaugstation" />
